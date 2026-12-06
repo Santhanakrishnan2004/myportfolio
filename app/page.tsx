@@ -384,9 +384,9 @@ export default function HomePage() {
           {products.map((product, i) => (
             <Reveal key={product.slug} delay={i * 0.05}>
               <Link
-                href={product.url ?? "/products"}
-                target={product.url ? "_blank" : undefined}
-                rel={product.url ? "noopener noreferrer" : undefined}
+                href={product.website ?? product.url ?? "/products"}
+                target={product.website || product.url ? "_blank" : undefined}
+                rel={product.website || product.url ? "noopener noreferrer" : undefined}
                 className="group grid gap-8 py-12 transition-colors lg:grid-cols-[100px_1fr_1.6fr] lg:gap-16 lg:py-16"
               >
                 <span className="font-display text-6xl text-[var(--border)] transition-colors group-hover:text-[var(--accent)] lg:text-8xl">
@@ -398,7 +398,9 @@ export default function HomePage() {
                   </h3>
                   <span className="mt-3 inline-block rounded-full border border-[var(--premium)] px-3 py-1 text-[10px] uppercase tracking-wider text-[var(--premium)]">
                     {product.status === "live"
-                      ? "Published · PyPI"
+                      ? product.website
+                        ? "Live · Docs & PyPI"
+                        : "Published · PyPI"
                       : product.status === "private"
                         ? "Private · Open source planned"
                         : "Planned"}

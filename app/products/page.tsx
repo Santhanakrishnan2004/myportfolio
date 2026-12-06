@@ -91,15 +91,29 @@ export default function ProductsPage() {
                         </div>
                       )}
 
-                      {product.url && (
-                        <a
-                          href={product.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-foreground)] transition-opacity hover:opacity-90"
-                        >
-                          View on PyPI <ArrowUpRight size={16} />
-                        </a>
+                      {(product.website || product.url) && (
+                        <div className="mt-6 flex flex-wrap gap-3">
+                          {product.website && (
+                            <a
+                              href={product.website}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-foreground)] transition-opacity hover:opacity-90"
+                            >
+                              Open docs &amp; playground <ArrowUpRight size={16} />
+                            </a>
+                          )}
+                          {product.url && (
+                            <a
+                              href={product.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                            >
+                              View on PyPI <ArrowUpRight size={16} />
+                            </a>
+                          )}
+                        </div>
                       )}
 
                       {product.status === "private" && (

@@ -10,6 +10,7 @@ export type Product = {
   plannedSubdomain?: string;
   github?: string;
   url?: string;
+  website?: string;
   install?: string;
   license: string;
 };
@@ -57,6 +58,7 @@ export const products: Product[] = [
     ],
     status: "live",
     url: "https://pypi.org/project/simplutils/",
+    website: "https://simplutils.santhanakrishnan.dev/",
     install: "python -m pip install simplutils",
     license: "MIT",
   },
