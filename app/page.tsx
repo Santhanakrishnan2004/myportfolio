@@ -10,6 +10,7 @@ import { projects } from "@/content/projects";
 import { experience } from "@/content/experience";
 import { education, achievements } from "@/content/education";
 import { products } from "@/content/products";
+import { featuredArticle } from "@/content/blog";
 import { labProjects } from "@/content/lab";
 import { Eyebrow } from "@/components/eyebrow";
 import { Section } from "@/components/section";
@@ -447,6 +448,54 @@ export default function HomePage() {
               ))}
             </div>
           </div>
+        </Reveal>
+      </Section>
+
+      {/* WRITING */}
+      <Section className="border-t border-[var(--border)]">
+        <Reveal>
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div>
+              <Eyebrow>Writing</Eyebrow>
+              <h2 className="mt-3 max-w-editorial font-display text-display-lg text-[var(--text)]">
+                The story behind simplutils
+              </h2>
+            </div>
+            <Link
+              href="/blog"
+              className="group inline-flex items-center gap-2 text-sm text-[var(--accent)]"
+            >
+              Visit the blog
+              <span className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.08}>
+          <a
+            href={featuredArticle.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-10 grid gap-6 border border-[var(--border)] bg-[var(--surface)] p-6 transition-colors hover:border-[var(--accent)] sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center"
+          >
+            <div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Eyebrow>{featuredArticle.publication}</Eyebrow>
+                <span className="font-mono text-xs text-[var(--muted)]">
+                  Python · Productivity · Open source
+                </span>
+              </div>
+              <h3 className="mt-4 max-w-4xl font-display text-2xl tracking-tight text-[var(--text)] transition-colors group-hover:text-[var(--accent)] md:text-3xl">
+                {featuredArticle.title}
+              </h3>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--muted)]">
+                {featuredArticle.excerpt}
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)]">
+              Read on DEV <ArrowUpRight size={16} />
+            </span>
+          </a>
         </Reveal>
       </Section>
 
