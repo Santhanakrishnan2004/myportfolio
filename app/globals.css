@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #efe4cf;
+  --surface: #f8f2e7;
+  --surface-raised: #e6dac4;
+  --text: #18324b;
+  --muted: #5d6d7d;
+  --border: rgba(24, 50, 75, 0.15);
+  --accent: #d8792b;
+  --accent-foreground: #17314a;
+  --premium: #36556f;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #1a3045;
+  --surface: #213b53;
+  --surface-raised: #294862;
+  --text: #f4e8d0;
+  --muted: #c9c0b1;
+  --border: rgba(244, 232, 208, 0.16);
+  --accent: #f09a48;
+  --accent-foreground: #193149;
+  --premium: #d9c5a0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-feature-settings: "ss01", "ss02";
+}
+
+.hero-stage {
+  background:
+    radial-gradient(ellipse at 78% 48%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 34%),
+    var(--bg);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.hero-visual {
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 52%),
+    linear-gradient(145deg, var(--surface-raised), var(--surface) 68%);
+}
+
+.hero-photo-backdrop {
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--text) 18%, transparent);
+}
+
+.hero-metric {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+/* Hide native cursor on desktop since we render a custom one */
+@media (pointer: fine) {
+  body,
+  a,
+  button {
+    cursor: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-grid {
+    background-size: 48px 48px;
+  }
+}
