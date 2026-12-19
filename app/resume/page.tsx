@@ -85,8 +85,8 @@ export default function ResumePage() {
             AI engineer with production experience building document-intelligence
             pipelines, LLM-powered agents, and RAG systems for enterprise
             automation. Built agents and document workflows contributing to a
-            91.5% touchless processing rate and an 83.3% reduction in processing
-            time. Skilled in Python, backend API development, agent orchestration,
+            90%+ touchless processing rate and cutting per-invoice processing
+            from ~2 minutes to under 20 seconds. Skilled in Python, backend API development, agent orchestration,
             and cloud AI services, with a focus on reliable, measurable systems.
           </p>
         </div>

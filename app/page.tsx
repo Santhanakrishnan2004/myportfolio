@@ -35,13 +35,13 @@ export default function HomePage() {
   const additionalProjects = projects.filter((p) => !p.featured).slice(0, 4);
   const impactMetrics = [
     {
-      value: "91.5%",
+      value: "90%+",
       label: "touchless invoice processing",
       context: "Enterprise invoice automation",
     },
     {
-      value: "83.3%",
-      label: "processing time reduction",
+      value: "<20s",
+      label: "per invoice, down from ~2 minutes",
       context: "AI extraction and verification",
     },
     {
@@ -170,7 +170,7 @@ export default function HomePage() {
               <div className="mt-2 flex items-end justify-between gap-4">
                 <div>
                   <p className="font-display text-5xl leading-none tracking-tight text-[var(--text)] sm:text-6xl">
-                    91.5<span className="text-[var(--accent)]">%</span>
+                    90<span className="text-[var(--accent)]">%+</span>
                   </p>
                   <p className="mt-2 text-xs text-[var(--muted)]">
                     touchless processing rate

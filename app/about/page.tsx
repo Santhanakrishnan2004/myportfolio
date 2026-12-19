@@ -35,9 +35,10 @@ export default function AboutPage() {
               </p>
               <p>
                 At Mindsprint, I build agents and document workflows for
-                enterprise automation. The work has contributed to a 91.5%
-                touchless processing rate, an 83.3% reduction in processing
-                time, and fewer invoice mismatches.
+                enterprise automation. The work has contributed to 90%+ of
+                invoices being processed with no human touch, per-invoice
+                processing dropping from ~2 minutes to under 20 seconds, and
+                fewer invoice mismatches.
               </p>
               <p>
                 Before that, at IIT Madras, I built AI chatbots for internal

@@ -21,8 +21,8 @@ export const experience: Experience[] = [
     description:
       "Building production AI systems for enterprise document automation and agentic workflows.",
     highlights: [
-      "Built agents for an enterprise invoice-to-pay workflow that reached a 91.5% touchless processing rate.",
-      "Designed document extraction and verification workflows that reduced processing time by 83.3%.",
+      "Built agents for an enterprise invoice-to-pay workflow that reached a 90%+ touchless processing rate.",
+      "Designed document extraction and verification workflows that cut per-invoice processing from ~2 minutes to under 20 seconds.",
       "Built a vendor-matching workflow, reducing invoice mismatches from 40–50 per week to 1–3 per week.",
       "Created a helpdesk email workflow that categorizes messages and prepares response drafts for human approval.",
       "Developed document extraction for 30+ entity types with a 90%+ success rate.",
