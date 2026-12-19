@@ -5,15 +5,19 @@ import { motion } from "framer-motion";
 const layers = [
   {
     title: "AI & Intelligence",
-    items: ["LLMs", "Agentic AI", "Multi-Agent Orchestration", "RAG", "LangGraph", "LangChain"],
+    items: ["LLMs", "Agentic AI", "Multi-Agent Orchestration", "RAG", "Tool Calling", "MCP", "LangGraph", "LangChain"],
   },
   {
     title: "Backend & Systems",
-    items: ["Python", "FastAPI", "Flask", "REST APIs", "SQL Server", "MySQL", "MongoDB"],
+    items: ["Python", "FastAPI", "Flask", "REST APIs", "SSE", "SQL Server", "MySQL", "MongoDB"],
   },
   {
     title: "Cloud & Infrastructure",
-    items: ["Cloud AI Services", "Cloud Infrastructure", "Docker", "OCR Pipelines"],
+    items: ["Azure AI Document Intelligence", "Azure Container Apps", "AWS (EC2, S3)", "Docker", "OCR Pipelines"],
+  },
+  {
+    title: "Evaluation & Observability",
+    items: ["LLM Evaluation", "LangSmith tracing", "Load testing"],
   },
   {
     title: "Data & Engineering",

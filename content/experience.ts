@@ -12,7 +12,7 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    company: "Mindsprint",
+    company: "Mindsprint (a Wipro company)",
     role: "Junior Data Scientist",
     location: "Chennai, India",
     start: "Mar 2026",
@@ -21,19 +21,19 @@ export const experience: Experience[] = [
     description:
       "Building production AI systems for enterprise document automation and agentic workflows.",
     highlights: [
-      "Built agents for an enterprise invoice-to-pay workflow that reached a 90%+ touchless processing rate.",
-      "Designed document extraction and verification workflows that cut per-invoice processing from ~2 minutes to under 20 seconds.",
-      "Built a vendor-matching workflow, reducing invoice mismatches from 40–50 per week to 1–3 per week.",
-      "Created a helpdesk email workflow that categorizes messages and prepares response drafts for human approval.",
-      "Developed document extraction for 30+ entity types with a 90%+ success rate.",
-      "Built document-processing pipelines that reduced manual data entry across invoice and business workflows.",
-      "Deployed enterprise AI applications to cloud environments and integrated backend APIs.",
+      "Built the first agent in SprintAP, Mindsprint’s multi-agent touchless invoice-to-pay product, which now processes 90%+ of invoices with no human touch.",
+      "Cut per-invoice processing from ~2 minutes to under 20 seconds by designing the extraction and verification agent: Azure AI Document Intelligence extracts fields and bounding boxes, then an LLM cross-checks vendor codes and names against master records.",
+      "Deployed and scaled the agent on Azure Container Apps; it passed load testing at ~1,000 invoices per entity with zero errors.",
+      "Built a multi-entity document extraction system covering 30+ entities with a 90%+ extraction success rate.",
+      "Built OCR pipelines for invoices, receipts and business documents, removing manual data entry from the accounts-payable workflow.",
+      "Built a fully AI-driven helpdesk management system for ticket handling.",
     ],
     stack: [
-      "Document AI",
-      "LLM applications",
-      "Cloud deployment",
-      "API integration",
+      "Python",
+      "LLMs",
+      "Azure AI Document Intelligence",
+      "Azure Container Apps",
+      "FastAPI",
       "OCR",
     ],
   },
