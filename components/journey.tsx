@@ -15,7 +15,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export function Journey() {
   const sky = useRef<HTMLCanvasElement>(null);
   const land = useRef<HTMLCanvasElement>(null);
-  const marker = useRef<HTMLSpanElement>(null);
+  const header = useRef<HTMLElement>(null);
   const [here, setHere] = useState(0);
   const [open, setOpen] = useState(false);
 
@@ -85,7 +85,7 @@ export function Journey() {
       last = scrollY;
       drawSky(ga, W, H, view);
       drawLand(gb, W, H, view);
-      marker.current?.style.setProperty("--p", String(view.pos / (STOPS.length - 1)));
+      header.current?.style.setProperty("--p", String(view.pos / (STOPS.length - 1)));
       const n = Math.round(view.pos);
       if (n !== shown) setHere((shown = n));
     };
@@ -110,14 +110,14 @@ export function Journey() {
     <>
       <canvas ref={sky} className="sky" aria-hidden="true" />
       <canvas ref={land} className="land" aria-hidden="true" />
-      <header className="line" data-open={open || undefined}>
+      <header ref={header} className="line" data-open={open || undefined}>
         <button type="button" aria-expanded={open} aria-controls="stops" onClick={() => setOpen(!open)}>
           <span className="sr">{open ? "Close" : "Open"} the list of stops. Now at </span>
           {stops[here].short}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d={open ? "M6 6l12 12M18 6L6 18" : "M4 8h16M4 16h16"} /></svg>
         </button>
         <nav id="stops" aria-label="Stops">
-          <span className="rail" aria-hidden="true"><span ref={marker} className="marker" /></span>
+          <span className="rail" aria-hidden="true"><span className="marker" /></span>
           {stops.map((s, i) => (
             <a key={s.id} href={`#${s.id}`} aria-current={i === here ? "location" : undefined} data-past={i <= here || undefined} onClick={() => setOpen(false)}>
               {s.short}
@@ -125,6 +125,7 @@ export function Journey() {
           ))}
         </nav>
         <Link href={site.resumePage} className="to-resume">Résumé</Link>
+        <span className="track" aria-hidden="true"><span className="marker" /></span>
       </header>
     </>
   );

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Mukta, Mukta_Malar, Yatra_One } from "next/font/google";
+import { Petals } from "@/components/petals";
 import "./globals.css";
 
 // Yatra One comes from the hand-painted signs of the Mumbai local railway.
@@ -33,7 +34,10 @@ export const viewport: Viewport = { themeColor: "#1b1745" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sign.variable} ${text.variable} ${tamil.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Petals />
+      </body>
     </html>
   );
 }
