@@ -1,4 +1,4 @@
-export type ProductStatus = "private" | "live" | "planned";
+export type ProductStatus = "private" | "live";
 
 export type Product = {
   slug: string;
@@ -7,15 +7,16 @@ export type Product = {
   description: string[];
   features: string[];
   status: ProductStatus;
-  plannedSubdomain?: string;
   github?: string;
   url?: string;
   website?: string;
   install?: string;
   license: string;
+  /** Kept in the file but not shown on the site. */
+  hidden?: boolean;
 };
 
-export const products: Product[] = [
+const all: Product[] = [
   {
     slug: "easyapi",
     name: "EasyAPI",
@@ -35,7 +36,7 @@ export const products: Product[] = [
       "Built-in observability: /metrics and /observability dashboard",
     ],
     status: "private",
-    plannedSubdomain: "easyapi.santhanakrishnan.dev",
+    hidden: true,
     license: "MIT",
   },
   {
@@ -63,3 +64,5 @@ export const products: Product[] = [
     license: "MIT",
   },
 ];
+
+export const products = all.filter((p) => !p.hidden);

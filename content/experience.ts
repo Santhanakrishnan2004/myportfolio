@@ -19,14 +19,15 @@ export const experience: Experience[] = [
     end: "Present",
     current: true,
     description:
-      "Building production AI systems for enterprise document automation and agentic workflows.",
+      "Building multi-agent AI systems at Mindsprint, across several projects: vendor lookup, invoice extraction and helpdesk management.",
     highlights: [
-      "Built the first agent in SprintAP, Mindsprint’s multi-agent touchless invoice-to-pay product, which now processes 90%+ of invoices with no human touch.",
-      "Cut per-invoice processing from ~2 minutes to under 20 seconds by designing the extraction and verification agent: Azure AI Document Intelligence extracts fields and bounding boxes, then an LLM cross-checks vendor codes and names against master records.",
-      "Deployed and scaled the agent on Azure Container Apps; it passed load testing at ~1,000 invoices per entity with zero errors.",
-      "Built a multi-entity document extraction system covering 30+ entities with a 90%+ extraction success rate.",
+      "Multi-agent invoice automation: built agents for an invoice-to-pay workflow that now processes 90%+ of invoices with no human touch.",
+      "Invoice extraction service: Azure AI Document Intelligence extracts fields and bounding boxes. Together with AI verification, it cut per-invoice processing from ~2 minutes to under 20 seconds.",
+      "Vendor lookup: an LLM cross-checks vendor codes and names against master records.",
+      "Helpdesk management: built a fully AI-driven system for ticket handling.",
+      "Multi-entity document extraction: covers 30+ entities with a 90%+ extraction success rate.",
       "Built OCR pipelines for invoices, receipts and business documents, removing manual data entry from the accounts-payable workflow.",
-      "Built a fully AI-driven helpdesk management system for ticket handling.",
+      "Deployed and scaled the extraction and verification agent on Azure Container Apps; it passed load testing at ~1,000 invoices per entity with zero errors.",
     ],
     stack: [
       "Python",

@@ -14,14 +14,4 @@ export const site = {
   },
   resumePdf: "/resume.pdf",
   resumePage: "/resume",
-  nav: [
-    { href: "/", label: "Home" },
-    { href: "/experience", label: "Experience" },
-    { href: "/projects", label: "Projects" },
-    { href: "/products", label: "Products" },
-    { href: "/blog", label: "Blog" },
-    { href: "/lab", label: "Lab" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
-  ],
 } as const;

@@ -1,4 +1,4 @@
-export type ProjectStatus = "live" | "archived" | "planned" | "in-progress";
+export type ProjectStatus = "live" | "archived";
 export type ProjectCategory =
   | "AI & Machine Learning"
   | "Developer Tools"
@@ -23,7 +23,7 @@ export type Project = {
   year: string;
 };
 
-export const projects: Project[] = [
+const all: Project[] = [
   {
     slug: "ai-english-coach",
     title: "AI English Coach",
@@ -167,5 +167,8 @@ export const projects: Project[] = [
     year: "2023",
   },
 ];
+
+/** Only live projects are shown. */
+export const projects = all.filter((p) => p.status === "live");
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

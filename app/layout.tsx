@@ -1,25 +1,14 @@
-import type { Metadata } from "next";
-import { Inter, Fraunces } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Mukta, Mukta_Malar, Yatra_One } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { SiteNav } from "@/components/site-nav";
-import { SiteFooter } from "@/components/site-footer";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { CustomCursor } from "@/components/custom-cursor";
-import { ScrollProgress } from "@/components/scroll-progress";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+// Yatra One comes from the hand-painted signs of the Mumbai local railway.
+const sign = Yatra_One({ weight: "400", subsets: ["latin"], variable: "--font-sign", display: "swap" });
+const text = Mukta({ weight: ["400", "600", "800"], subsets: ["latin"], variable: "--font-text", display: "swap" });
+const tamil = Mukta_Malar({ weight: "800", subsets: ["tamil"], variable: "--font-tamil", display: "swap" });
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-  axes: ["SOFT", "WONK"],
-});
+const description =
+  "AI engineer building production document-intelligence pipelines, agentic systems, and RAG architectures with measurable outcomes.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://santhanakrishnan.dev"),
@@ -27,37 +16,24 @@ export const metadata: Metadata = {
     default: "Santhana Krishnan Vasudevan — AI Engineer",
     template: "%s — Santhana Krishnan Vasudevan",
   },
-  description:
-    "AI engineer building production document-intelligence pipelines, agentic systems, and RAG architectures with measurable outcomes.",
+  description,
   openGraph: {
     type: "website",
     url: "https://santhanakrishnan.dev",
     title: "Santhana Krishnan Vasudevan — AI Engineer",
-    description:
-      "AI engineer building production document-intelligence pipelines, agentic systems, and RAG architectures.",
+    description,
     siteName: "Santhana Krishnan Vasudevan",
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
 
+export const viewport: Viewport = { themeColor: "#1b1745" };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${fraunces.variable}`}
-    >
-      <body>
-        <ThemeProvider>
-          <SmoothScroll />
-          <ScrollProgress />
-          <CustomCursor />
-          <SiteNav />
-          <main id="content">{children}</main>
-          <SiteFooter />
-        </ThemeProvider>
-      </body>
+    <html lang="en" className={`${sign.variable} ${text.variable} ${tamil.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

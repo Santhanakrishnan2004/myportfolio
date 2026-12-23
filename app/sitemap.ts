@@ -1,11 +1,8 @@
-import type { MetadataRoute } from 'next'
-
-const base = 'https://www.santhanakrishnan.dev' // use ONE version everywhere
+import type { MetadataRoute } from "next";
+import { projects } from "@/content/projects";
+import { site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ['', '/experience', '/projects', '/products', '/blog', '/lab', '/about', '/contact']
-  return routes.map((route) => ({
-    url: `${base}${route}`,
-    lastModified: new Date(),
-  }))
+  const routes = ["/", "/resume/", ...projects.map((p) => `/projects/${p.slug}/`)];
+  return routes.map((route) => ({ url: `${site.domain}${route}`, lastModified: new Date() }));
 }
